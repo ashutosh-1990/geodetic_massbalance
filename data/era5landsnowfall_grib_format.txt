@@ -1,0 +1,20 @@
+ERA5-LAND SNOWFALL FILES: REQUIRED FORMAT
+=========================================
+
+The snow bias and seasonality correction reads ERA5-Land snowfall from GRIB files.
+The data is not included. Download it yourself (e.g. from the Copernicus Climate Data Store)
+in the format below.
+
+Source dataset : ERA5-Land hourly data ("reanalysis-era5-land")
+Variable       : snowfall (short name "sf"), metres of water equivalent, accumulated since 00 UTC
+Time steps     : all 24 hours (00:00-23:00) of every day of the year
+Area           : a lat/lon box (WGS84, 0.1 degree grid) that contains all your glaciers
+File format    : GRIB (not NetCDF), not zipped
+Files          : one file per calendar year
+File name      : ERA5Land_snowfall_<year>.grib      e.g. ERA5Land_snowfall_2024.grib
+Folder         : data\era5land_snowfall\  inside the tool folder
+
+Check: in Python, xarray.open_dataset(file, engine="cfgrib") should show a variable "sf"
+with dimensions (time, step, latitude, longitude), with step = 1 to 24 hours.
+
+Days without data are counted as 0 snowfall, and a warning is written to the log.

@@ -1,0 +1,29 @@
+# Geodetic Glacier Mass Balance Tool - Python environment
+#
+# Install (in the Anaconda Prompt, inside the tool folder):
+#   conda env create -f environment.yml
+#   conda activate geodetic_model_env
+#   python run_gui.py
+
+name: geodetic_model_env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.10
+  - pip
+  - pip:
+      - numpy
+      - pandas
+      - matplotlib
+      - scipy
+      - pytransform3d
+      - geopandas
+      - rasterio
+      - xdem==0.1.4
+      - opencv-contrib-python
+      - geoutils
+      - xarray==2025.4.0
+      - cfgrib==0.9.15.0
+      - eccodes==2.41.0
+      - tkcalendar
+      - Pillow
